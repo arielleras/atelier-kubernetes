@@ -18,16 +18,16 @@
 ## Exercice 2 — Premier déploiement
 
 3. Quels objets Kubernetes ont été créés par `kubectl create deployment` ? (indice : `kubectl get all`)
-   > Il y a 3 objets qui ont été créés : un pod, un deployment (web) et un replicaSet.
+   > Il y a 3 objets qui ont été créés : un pod, un deployment (web) et un replicaset.
 4. Vous avez supprimé le pod `web-...` : que s'est-il passé, et pourquoi ?
-   >
+   > Le pod actuel est passé en Completed et un nouveau pod a été créé car quand le pod est supprimé, le Replicaset (créé par DEployement) recrée un pod dans Kubernetes.
 
 ## Exercice 3 — Modifier un conteneur en direct
 
 5. Après suppression du pod, votre message « Bienvenue... » a-t-il survécu ? Pourquoi ?
-   >
+   > Non, la page ne se recharge pas car le message avait été écrit dans le système du conteneur de l'ancien pod. Les conteneurs sont éphémères donc quand le pod est supprimé, ses données disparaissent avec lui.
 6. Pourquoi le `port-forward` a-t-il cessé de fonctionner après la suppression du pod ?
-   >
+   > Parce qu'il crée un tunnel attaché au pod créé au moment du lancement donc lorsqu'il a été supprimé, le tunnel s'est lié à un pod qui n'existe plus et la connexion a été coupée.
 
 ## Exercice 4 — Déclaratif
 
