@@ -32,15 +32,20 @@
 ## Exercice 4 — Déclaratif
 
 7. Quelle différence entre `kubectl create` et `kubectl apply` ?
-   >
+   > Create permet de créer un objet mais échoue s'il existe déjà tandis que apply crée l'objet s'il n'existe pas et le met à jour s'il existe déjà.
 8. À quoi sert le `selector` d'un Service ? Que se passe-t-il s'il ne correspond à aucun pod ?
-   >
+   > Il sert à choisir les pods vers lesquels le service envoie le trafic et s'il ne correspond à aucun pod, l'application ne marche pas.
 
 ## Exercice 5 — Scaling & mises à jour
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
    ```
-
+   site-5cc664db9c-plz8w   1/1     Running             0          8s    10.42.1.6   k3d-lab-server-0   <none>           <none>
+   site-75775484b-vwghh    1/1     Terminating         0          80s   10.42.1.5   k3d-lab-server-0   <none>           <none>
+   site-75775484b-vwghh    1/1     Terminating         0          80s   10.42.1.5   k3d-lab-server-0   <none>           <none>
+   site-75775484b-vwghh    0/1     Completed           0          83s   10.42.1.5   k3d-lab-server-0   <none>           <none>
+   site-75775484b-vwghh    0/1     Completed           0          83s   10.42.1.5   k3d-lab-server-0   <none>           <none>
+   site-75775484b-vwghh    0/1     Completed           0          83s   10.42.1.5   k3d-lab-server-0   <none>           <none>
    ```
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
     >
