@@ -2,8 +2,8 @@
 
 > Complétez ce fichier au fil de l'atelier, puis faites un commit et un push (voir la section « Rendu » du README).
 
-**Nom / Prénom :** RASOLOARIMANANA Malalasoa
-**Groupe :** ING2-RS3
+**Nom / Prénom : RASOLOARIMANANA Malalasoa** 
+**Groupe : ING2-RS3** 
 
 ---
 
@@ -39,25 +39,29 @@
 ## Exercice 5 — Scaling & mises à jour
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
+   > Avant la panne :
    ```
-   site-5cc664db9c-plz8w   1/1     Running             0          8s    10.42.1.6   k3d-lab-server-0   <none>           <none>
-   site-75775484b-vwghh    1/1     Terminating         0          80s   10.42.1.5   k3d-lab-server-0   <none>           <none>
-   site-75775484b-vwghh    1/1     Terminating         0          80s   10.42.1.5   k3d-lab-server-0   <none>           <none>
-   site-75775484b-vwghh    0/1     Completed           0          83s   10.42.1.5   k3d-lab-server-0   <none>           <none>
-   site-75775484b-vwghh    0/1     Completed           0          83s   10.42.1.5   k3d-lab-server-0   <none>           <none>
-   site-75775484b-vwghh    0/1     Completed           0          83s   10.42.1.5   k3d-lab-server-0   <none>           <none>
+   site-5cc664db9c-d57h5   1/1     Running        0          24m   10.42.0.7   k3d-lab-agent-1    <none>           <none>
+   site-5cc664db9c-plz8w   1/1     Running        0          24m   10.42.1.6   k3d-lab-server-0   <none>           <none>
+   site-5cc664db9c-qpxw9   1/1     Running        0          24m   10.42.2.9   k3d-lab-agent-0    <none>           <none>
+   ```
+   > Pendant, pour un noeud :
+   ```
+   site-fc576997-7wlbx     0/1     ImagePullBackOff   0          118s   10.42.0.9   k3d-lab-agent-1    <none>           <none>
+   site-fc576997-7wlbx     0/1     ErrImagePull       0          3m18s   10.42.0.9   k3d-lab-agent-1    <none>           <none>
+   site-fc576997-7wlbx     0/1     ImagePullBackOff   0          3m32s   10.42.0.9   k3d-lab-agent-1    <none>           <none>
    ```
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
-    >
+    > Le pod était en "ErrImagePull" puis "ImagePullBackOff". La commande kubectl describe pod permet de voir la cause comme l'image nginx:9.99 est introuvable, le téléchargement échoue.
 11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
-    >
+    > Le site était accessible car le deployment crée d'abord un nouveau pod avant de supprimer les anciens. Comme le nouveau pod n'est jamais passé à l'état Ready,  Kubernetes n'a pas arrêté les anciens pods.
 
 ## Exercice 6 — Portainer & Mario
 
 12. URL publique de votre Mario :
-    >
+    >https://shiny-pancake-695ww6q4675fr6qr-8585.app.github.dev/
 13. Retrouvez le Deployment `mario` en ligne de commande. Portainer et `kubectl` parlent-ils au même composant ? Lequel ?
-    >
+    > Oui ils parlent au même composant qui est l'API server de Kubernetes. L'un est graphique et l'autre en ligne de commande donc ils voient et modifient le même état du cluster.
 
 ## Bonus (facultatif)
 
@@ -66,4 +70,4 @@
 
 ---
 
-**Score obtenu avec `./scripts/check.sh` :** ... / ...
+**Score obtenu avec `./scripts/check.sh` :** ... / 18
