@@ -12,7 +12,7 @@
 1. Combien de nœuds affiche `kubectl get nodes` ? Quel est le rôle de chacun ?
    > Il y a 3 nœuds affichés : k3d-lab-server-0 qui a pour rôle le control-plane ; k3d-lab-agent-0 et k3d-lab-agent-1 qui sont 2 workers et ont pour rôle d'éxecuter les applications (none).
 2. Que montre `docker ps` ? Qu'est-ce qu'un « nœud » dans k3d, concrètement ?
-   > Il affiche des conteneurs docker qui ont les mêmes noms que les noeuds, et affiche un conteneur supplémentaire qui lie le port vers le cluster.
+   > Il affiche des conteneurs docker qui ont les mêmes noms que les noeuds et affiche un conteneur supplémentaire qui lie le port vers le cluster.
    > Dans k3d, un noeud est un conteneur docker qui exécute Kubernetes.
 
 ## Exercice 2 — Premier déploiement
@@ -70,4 +70,4 @@
 
 ---
 
-**Score obtenu avec `./scripts/check.sh` :** ... / 18
+**Score obtenu avec `./scripts/check.sh` :** 15 / 18
