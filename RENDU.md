@@ -2,22 +2,23 @@
 
 > Complétez ce fichier au fil de l'atelier, puis faites un commit et un push (voir la section « Rendu » du README).
 
-**Nom / Prénom :**
-**Groupe :**
+**Nom / Prénom :** RASOLOARIMANANA Malalasoa
+**Groupe :** ING2-RS3
 
 ---
 
 ## Exercice 1 — Cluster
 
 1. Combien de nœuds affiche `kubectl get nodes` ? Quel est le rôle de chacun ?
-   >
+   > Il y a 3 nœuds affichés : k3d-lab-server-0 qui a pour rôle le control-plane ; k3d-lab-agent-0 et k3d-lab-agent-1 qui sont 2 workers et ont pour rôle d'éxecuter les applications (none).
 2. Que montre `docker ps` ? Qu'est-ce qu'un « nœud » dans k3d, concrètement ?
-   >
+   > Il affiche des conteneurs docker qui ont les mêmes noms que les noeuds, et affiche un conteneur supplémentaire qui lie le port vers le cluster.
+   > Dans k3d, un noeud est un conteneur docker qui exécute Kubernetes.
 
 ## Exercice 2 — Premier déploiement
 
 3. Quels objets Kubernetes ont été créés par `kubectl create deployment` ? (indice : `kubectl get all`)
-   >
+   > Il y a 3 objets qui ont été créés : un pod, un deployment (web) et un replicaSet.
 4. Vous avez supprimé le pod `web-...` : que s'est-il passé, et pourquoi ?
    >
 
